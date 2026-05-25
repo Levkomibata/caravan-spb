@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Караван-СПБ | Аренда авто для такси в Санкт-Петербурге</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0a2e2c 0%, #051f1d 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffd966;
+            border-bottom: 2px solid #ffd966;
+            padding-bottom: 0.3rem;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(5, 31, 29, 0.85), rgba(2, 20, 18, 0.9)), url('https://images.unsplash.com/photo-1590274853856-f22d5ee3d3e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            padding: 5rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ffb703;
+            color: #0f172a;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #ffd166;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #0f2c2a;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: #2c6e5e;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .car-item {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+        }
+
+        .car-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .car-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .car-info {
+            padding: 1.2rem;
+        }
+
+        .car-info h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #2c6e5e;
+            margin: 0.5rem 0;
+        }
+
+        .specs {
+            font-size: 0.85rem;
+            color: #475569;
+            margin: 0.5rem 0;
+        }
+
+        .order-form {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .order-form h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #0f2c2a;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #2c6e5e;
+            ring: 2px solid #2c6e5e;
+        }
+
+        .partner-box {
+            background: #0f2c2a;
+            color: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        footer {
+            background: #0a1c1a;
+            color: #94a3b8;
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .contact-block {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .back-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: #cbd5e1;
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav-bar">
+        <div class="logo">
+            <h1>КАРАВАН-СПБ</h1>
+            <p>Аренда авто для таксистов</p>
+        </div>
+        <ul class="nav-links">
+            <li><a class="nav-link active" data-page="home">Главная</a></li>
+            <li><a class="nav-link" data-page="fleet">Автопарк</a></li>
+            <li><a class="nav-link" data-page="partners">Водителям</a></li>
+        </ul>
+    </div>
+</header>
+
+<main id="app">
+    <!-- HOME PAGE -->
+    <div id="home-page">
+        <div class="hero">
+            <div class="container">
+                <h2>Таксопарк «Караван-СПБ»</h2>
+                <p>Сдаём автомобили в аренду водителям такси в Санкт-Петербурге. Помогаем подключиться к Яндекс Такси. Прозрачные условия, никаких скрытых платежей.</p>
+                <button class="btn" id="heroBtn">Смотреть автомобили</button>
+            </div>
+        </div>
+        
+        <div class="container">
+            <section>
+                <h2 class="section-title">Почему выбирают нас</h2>
+                <div class="grid-cards">
+                    <div class="card">
+                        <i class="fas fa-car-side"></i>
+                        <h3>Новые авто</h3>
+                        <p>Автомобили 2022-2025 годов выпуска, полностью исправные и чистые.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-ruble-sign"></i>
+                        <h3>Низкая аренда</h3>
+                        <p>Аренда от 1200 ₽ в сутки. Без залога для опытных водителей.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-headset"></i>
+                        <h3>24/7 Поддержка</h3>
+                        <p>Техподдержка, замена авто при поломке, помощь на линии.</p>
+                    </div>
+                </div>
+
+                <div class="contact-block">
+                    <h3><i class="fas fa-map-marker-alt"></i> Контакты и офис</h3>
+                    <p><strong>Центральный офис:</strong> г. Санкт-Петербург, ул. Салова, 57к1П</p>
+                    <p><strong>Автостоянка / Паркинг:</strong> ул. Чудновского, 9, Санкт-Петербург</p>
+                    <p><strong>📞 Телефоны:</strong> +7 (921) 909-17-55, +7 (812) 909-17-55, +7 (812) 905-17-13</p>
+                    <p><strong>🕒 Режим работы офиса:</strong> ПН-ПТ с 9:00 до 18:00</p>
+                </div>
+
+                <!-- Форма на главной -->
+                <div class="order-form">
+                    <h3><i class="fas fa-paper-plane"></i> Оставить заявку на аренду</h3>
+                    <form id="mainOrderForm">
+                        <div class="form-group">
+                            <label>Ваше имя *</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон *</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Желаемый автомобиль</label>
+                            <select name="car">
+                                <option value="Любой">Любой</option>
+                                <option value="Kia Rio (Эконом)">Kia Rio (Эконом)</option>
+                                <option value="Hyundai Solaris (Эконом+)">Hyundai Solaris (Эконом+)</option>
+                                <option value="Skoda Octavia (Комфорт)">Skoda Octavia (Комфорт)</option>
+                                <option value="Toyota Camry (Бизнес)">Toyota Camry (Бизнес)</option>
+                                <option value="Hyundai Tucson (Кроссовер)">Hyundai Tucson (Кроссовер)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Комментарий</label>
+                            <textarea rows="3" name="comment" placeholder="Срок аренды, стаж, вопросы..."></textarea>
+                        </div>
+                        <button type="submit" class="btn">Отправить заявку</button>
+                    </form>
+                    <p style="font-size: 0.8rem; margin-top: 1rem; color: #64748b;">Наш менеджер свяжется с вами в течение 15 минут</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- FLEET PAGE (список авто) -->
+    <div id="fleet-page" style="display: none;">
+        <div class="container">
+            <section>
+                <h2 class="section-title">Автомобили в аренду</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">Выберите автомобиль, чтобы увидеть подробные условия аренды и оставить заявку</p>
+                <div class="cars-grid" id="carsGrid"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- CAR DETAIL PAGE (динамически заполняется) -->
+    <div id="car-detail-page" style="display: none;">
+        <div class="container">
+            <section>
+                <button class="back-btn" id="backToFleetBtn"><i class="fas fa-arrow-left"></i> Назад к списку авто</button>
+                <div id="carDetailContent"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- PARTNERS PAGE -->
+    <div id="partners-page" style="display: none;">
+        <div class="container">
+            <section>
+                <h2 class="section-title">Водителям: подключение к Яндекс Такси</h2>
+                <div class="partner-box">
+                    <i class="fab fa-yandex-international" style="font-size: 2.5rem; margin-bottom: 1rem; display: block;"></i>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Официальный партнёр Яндекс Такси</h3>
+                    <p style="margin-bottom: 1.5rem;">Таксопарк «Караван-СПБ» помогает водителям быстро выйти на линию. Мы предоставляем авто в аренду и подключаем к агрегатору.</p>
+                    
+                    <div class="grid-cards" style="margin-top: 0;">
+                        <div class="card" style="background: rgba(255,255,255,0.1); color: white;">
+                            <i class="fas fa-percent"></i>
+                            <h3>Комиссия от 5%</h3>
+                            <p>Минимальные отчисления при работе через наш парк.</p>
+                        </div>
+                        <div class="card" style="background: rgba(255,255,255,0.1); color: white;">
+                            <i class="fas fa-key"></i>
+                            <h3>Авто без залога</h3>
+                            <p>Для водителей со стажем — аренда без залога.</p>
+                        </div>
+                        <div class="card" style="background: rgba(255,255,255,0.1); color: white;">
+                            <i class="fas fa-bolt"></i>
+                            <h3>Подключение за 1 день</h3>
+                            <p>Оформляем документы и аккаунт в Яндекс Про.</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #457b74;">
+                        <h4><i class="fas fa-clipboard-list"></i> Условия для водителей:</h4>
+                        <ul style="margin: 1rem 0 0 1.5rem;">
+                            <li>✔️ Стаж вождения от 1 года (категория B).</li>
+                            <li>✔️ Наличие справки об отсутствии судимости (поможем оформить).</li>
+                            <li>✔️ Заключаем договор в офисе на Салова, 57.</li>
+                            <li>✔️ Ежедневные выплаты, бонусы за активность.</li>
+                            <li>✔️ Предоставляем автомобили в аренду от 1 суток до месяца.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Форма для водителей -->
+                <div class="order-form" style="margin-top: 2rem;">
+                    <h3><i class="fas fa-taxi"></i> Заявка на подключение / аренду</h3>
+                    <form id="driverOrderForm">
+                        <div class="form-group">
+                            <label>Ваше имя *</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон *</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Стаж вождения</label>
+                            <select name="experience">
+                                <option>Менее 1 года</option>
+                                <option>1-3 года</option>
+                                <option>Более 3 лет</option>
+                                <option>Более 5 лет</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Есть ли своё авто?</label>
+                            <select name="hasCar">
+                                <option>Нет, нужна аренда</option>
+                                <option>Да, нужно подключение к Яндекс Такси</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Дополнительная информация</label>
+                            <textarea rows="2" name="comment" placeholder="Пожелания по авто, график работы..."></textarea>
+                        </div>
+                        <button type="submit" class="btn">Отправить заявку</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 Таксопарк «Караван-СПБ» — аренда авто для такси в Санкт-Петербурге. Официальный партнёр Яндекс Такси.</p>
+        <p style="margin-top: 0.5rem;">Адрес стоянки: ул. Чудновского, 9 | Офис: ул. Салова, 57к1П</p>
+    </div>
+</footer>
+
+<script>
+    // Данные об автомобилях
+    const carsData = [
+        {
+            id: 1,
+            name: "Kia Rio",
+            class: "Эконом",
+            price: "1200 ₽/сутки",
+            priceWeek: "7500 ₽/неделя",
+            year: "2023",
+            engine: "1.6 л, 123 л.с.",
+            transmission: "Автомат",
+            color: "Белый / Серый",
+            features: ["Кондиционер", "Подогрев сидений", "Шумоизоляция", "Зимняя резина"],
+            image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500&auto=format"
+        },
+        {
+            id: 2,
+            name: "Hyundai Solaris",
+            class: "Эконом+",
+            price: "1350 ₽/сутки",
+            priceWeek: "8500 ₽/неделя",
+            year: "2024",
+            engine: "1.6 л, 123 л.с.",
+            transmission: "Автомат",
+            color: "Белый",
+            features: ["Кондиционер", "Круиз-контроль", "Парктроник", "USB/AUX"],
+            image: "https://images.unsplash.com/photo-1559416523-140ddc3d238c?w=500&auto=format"
+        },
+        {
+            id: 3,
+            name: "Skoda Octavia",
+            class: "Комфорт",
+            price: "1700 ₽/сутки",
+            priceWeek: "11000 ₽/неделя",
+            year: "2023",
+            engine: "1.4 л, 150 л.с.",
+            transmission: "Робот",
+            color: "Тёмно-синий",
+            features: ["Климат-контроль", "Обогрев лобового", "Большой багажник", "Датчики дождя"],
+            image: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=500&auto=format"
+        },
+        {
+            id: 4,
+            name: "Toyota Camry",
+            class: "Бизнес",
+            price: "2200 ₽/сутки",
+            priceWeek: "14000 ₽/неделя",
+            year: "2024",
+            engine: "2.5 л, 200 л.с.",
+            transmission: "Автомат",
+            color: "Чёрный",
+            features: ["Кожаный салон", "Подогрев всех сидений", "Электропривод", "Премиум аудио"],
+            image: "https://images.unsplash.com/photo-1621111848501-8d3634f823cb?w=500&auto=format"
+        },
+        {
+            id: 5,
+            name: "Hyundai Tucson",
+            class: "Кроссовер",
+            price: "2000 ₽/сутки",
+            priceWeek: "12500 ₽/неделя",
+            year: "2023",
+            engine: "2.0 л, 150 л.с.",
+            transmission: "Автомат",
+            color: "Белый",
+            features: ["Полный привод", "Климат", "Панорамная крыша", "Просторный салон"],
+            image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500&auto=format"
+        }
+    ];
+
+    // Функция отрисовки списка авто
+    function renderFleet() {
+        const grid = document.getElementById('carsGrid');
+        if (!grid) return;
+        grid.innerHTML = carsData.map(car => `
+            <div class="car-item" data-car-id="${car.id}">
+                <div class="car-img" style="background-image: url('${car.image}'); background-size: cover;"></div>
+                <div class="car-info">
+                    <h4>${car.name}</h4>
+                    <div class="specs">${car.class} • ${car.year} г.</div>
+                    <div class="price">${car.price}</div>
+                    <div class="specs"><i class="fas fa-gas-pump"></i> ${car.engine} • ${car.transmission}</div>
+                    <button class="btn" style="margin-top: 0.5rem; width: 100%; padding: 0.5rem;">Подробнее</button>
+                </div>
+            </div>
+        `).join('');
+
+        // Добавляем обработчики
+        document.querySelectorAll('.car-item').forEach(item => {
+            const btn = item.querySelector('.btn');
+            const id = parseInt(item.dataset.carId);
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showCarDetail(id);
+            });
+            item.addEventListener('click', () => showCarDetail(id));
+        });
+    }
+
+    // Показать детальную страницу авто с формой
+    function showCarDetail(carId) {
+        const car = carsData.find(c => c.id === carId);
+        if (!car) return;
+
+        const detailContainer = document.getElementById('carDetailContent');
+        detailContainer.innerHTML = `
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <div>
+                    <img src="${car.image}" alt="${car.name}" style="width: 100%; border-radius: 1rem; object-fit: cover; height: 300px;">
+                </div>
+                <div>
+                    <h2 style="font-size: 2rem;">${car.name}</h2>
+                    <div class="price" style="font-size: 1.8rem;">${car.price}</div>
+                    <p><strong>Аренда на неделю:</strong> ${car.priceWeek}</p>
+                    <p><strong>Класс:</strong> ${car.class}</p>
+                    <p><strong>Год:</strong> ${car.year}</p>
+                    <p><strong>Двигатель:</strong> ${car.engine}</p>
+                    <p><strong>КПП:</strong> ${car.transmission}</p>
+                    <p><strong>Цвет:</strong> ${car.color}</p>
+                    <p><strong>Особенности:</strong> ${car.features.join(', ')}</p>
+                </div>
+            </div>
+            <div class="order-form">
+                <h3><i class="fas fa-file-signature"></i> Оставить заявку на аренду ${car.name}</h3>
+                <form id="carOrderForm" data-car="${car.name}">
+                    <div class="form-group">
+                        <label>Ваше имя *</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон *</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Срок аренды</label>
+                        <select name="term">
+                            <option>1 сутки</option>
+                            <option>3 суток</option>
+                            <option>7 суток (неделя)</option>
+                            <option>14 суток</option>
+                            <option>30 суток (месяц)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Водительский стаж</label>
+                        <input type="text" name="experience" placeholder="Например: 5 лет">
+                    </div>
+                    <div class="form-group">
+                        <label>Комментарий</label>
+                        <textarea rows="2" name="comment" placeholder="Дополнительные пожелания"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Отправить заявку</button>
+                </form>
+            </div>
+        `;
+
+        // Подключаем обработчик формы на странице авто
+        const carForm = document.getElementById('carOrderForm');
+        if (carForm) {
+            carForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(carForm);
+                const data = Object.fromEntries(formData.entries());
+                data.carName = carForm.dataset.car;
+                console.log('Заявка на авто:', data);
+                alert(`Спасибо, ${data.name}! Ваша заявка на ${data.carName} принята. Мы перезвоним вам в ближайшее время.`);
+                carForm.reset();
+            });
+        }
+
+        // Показать страницу детали
+        document.getElementById('fleet-page').style.display = 'none';
+        document.getElementById('car-detail-page').style.display = 'block';
+        document.getElementById('home-page').style.display = 'none';
+        document.getElementById('partners-page').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Навигация между страницами
+    const homePage = document.getElementById('home-page');
+    const fleetPage = document.getElementById('fleet-page');
+    const partnersPage = document.getElementById('partners-page');
+    const carDetailPage = document.getElementById('car-detail-page');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function showPage(pageId) {
+        homePage.style.display = 'none';
+        fleetPage.style.display = 'none';
+        partnersPage.style.display = 'none';
+        carDetailPage.style.display = 'none';
+        
+        if (pageId === 'home') homePage.style.display = 'block';
+        else if (pageId === 'fleet') {
+            fleetPage.style.display = 'block';
+            renderFleet(); // перерисуем список на всякий случай
+        }
+        else if (pageId === 'partners') partnersPage.style.display = 'block';
+
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('data-page');
+            if (linkPage === pageId) link.classList.add('active');
+            else link.classList.remove('active');
+        });
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = link.getAttribute('data-page');
+            showPage(page);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+
+    document.getElementById('heroBtn')?.addEventListener('click', () => {
+        showPage('fleet');
+    });
+
+    document.getElementById('backToFleetBtn')?.addEventListener('click', () => {
+        showPage('fleet');
+    });
+
+    // Обработчик формы на главной
+    const mainForm = document.getElementById('mainOrderForm');
+    if (mainForm) {
+        mainForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(mainForm);
+            const data = Object.fromEntries(formData.entries());
+            console.log('Заявка с главной:', data);
+            alert(`Спасибо, ${data.name}! Ваша заявка принята. Мы свяжемся с вами в ближайшее время.`);
+            mainForm.reset();
+        });
+    }
+
+    // Обработчик формы на странице водителей
+    const driverForm = document.getElementById('driverOrderForm');
+    if (driverForm) {
+        driverForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(driverForm);
+            const data = Object.fromEntries(formData.entries());
+            console.log('Заявка от водителя:', data);
+            alert(`Спасибо, ${data.name}! Мы рассмотрим вашу заявку и перезвоним для уточнения деталей.`);
+            driverForm.reset();
+        });
+    }
+
+    // Показываем главную по умолчанию
+    showPage('home');
+</script>
+</body>
+</html>
